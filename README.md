@@ -1,6 +1,6 @@
 # 龙虎榜席位 × 自选股看板（本地版）
 
-状态：本地已跑通，尚未上 GitHub（等用户说可以传了再传）。
+状态：本地已跑通，GitHub Pages 公开版已上线：https://zzhppe.github.io/lhb-dashboard/（仓库 zzhppe/lhb-dashboard，2026-12-25）。资源库里的页面（long-hu-bang-kan-ban）另有一份，不动。
 
 ## 本地打开
 
@@ -13,7 +13,7 @@ cd ~/workspace/lhb-dashboard
 
 ## 文件
 
-- `index.html` — 单文件看板，零外部依赖。功能：日期切换（最近 5 个交易日）、自选股卡片（实时行情、持仓输入 + 浮盈亏换算、不计手续费并注明）、增删自选股、重点席位区、每日活跃前 20、龙虎榜个股区、席位详情 ↔ 个股详情双向点。红涨绿跌。
+- `index.html` — 单文件看板，零外部依赖。功能：日期切换（最近 5 个交易日）、自选股卡片（实时行情、持仓输入 + 浮盈亏换算、不计手续费并注明）、增删自选股（添加支持搜索：中文名/代码/拼音模糊匹配，下拉候选显示股票名、代码和板块）、重点席位区、每日活跃前 20、龙虎榜个股区、席位详情 ↔ 个股详情双向点。红涨绿跌。
 - `SPEC.md` — 需求规格（用户 2026-12-25 确认的唯一事实源）。
 - `scripts/fetch_lhb.py` — 抓数脚本（Python 标准库，无第三方依赖）。数据源：东方财富 datacenter API 三个报表（汇总 / 买席 / 卖席）。用法：
   - `python3 scripts/fetch_lhb.py 2026-12-24` — 抓指定日期
@@ -25,7 +25,7 @@ cd ~/workspace/lhb-dashboard
 
 ## 每日自动更新
 
-定时任务 `lhb-dashboard-daily-update`：工作日 19:30 跑 `fetch_lhb.py --missing`（只保留最近 5 个交易日），并汇报重点席位买卖自选股的命中。首跑 2026-12-25（周五）19:30，届时应抓到 12-25 当天数据。本地版不推 GitHub。
+定时任务 `lhb-dashboard-daily-update`：工作日 19:30 跑 `fetch_lhb.py --missing`（只保留最近 5 个交易日），并汇报重点席位买卖自选股的命中。首跑 2026-12-25（周五）19:30，届时应抓到 12-25 当天数据。每天抓完数据后自动 git push 到 GitHub，公开版跟着更新。
 
 ## 本地验证结果（2026-12-25）
 
@@ -46,5 +46,5 @@ cd ~/workspace/lhb-dashboard
 
 1. 虚拟机到腾讯行情接口很慢（TTFB 约 21 秒），新浪接口偶发 403：页面已按 30 秒轮询等待 + 新浪兜底 + 加载失败快速切换处理，本地验证通过；用户国内浏览器访问会快得多。GitHub Pages 部署后需在真实浏览器里再确认一次行情速度。
 2. 无头 Chrome 在虚拟机上被策略拦死（`Hatch WebGL domain policy is required for browser startup`），视觉截图验证没做成——页面布局、颜色、排版尚未经真实渲染确认，上 GitHub 后需在浏览器里看一眼。
-3. 定时任务目前只更新本地 `data/`；上 GitHub 时需在任务里加一步 git push（等用户批准后加）。
-4. 上 GitHub 的步骤：新建公开仓库（gh 已登录 zzhppe）→ 推 `index.html` + `data/` + `scripts/` → 开 GitHub Pages。数据文件每天约几十 KB，5 天滚动更新，Pages 流量无压力。
+3. 已处理：定时任务已加 git push（2026-12-25），每天 19:30 抓完数据后推送到 GitHub，公开版跟着更新。
+4. 上 GitHub 的步骤（已完成，2026-12-25）：新建公开仓库 zzhppe/lhb-dashboard（gh 已登录 zzhppe）→ 推 `index.html` + `data/` + `scripts/` 等全部文件 → 开 GitHub Pages（main 分支、根目录，与疫苗表同一条链路）。数据文件每天约几十 KB，5 天滚动更新，Pages 流量无压力。
